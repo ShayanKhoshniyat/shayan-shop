@@ -1,6 +1,6 @@
 import {Link, useParams, useSearch} from '@tanstack/react-router';
 
-import {getCarouselProducts} from '../../catalog/carousel-products';
+import {getCarouselProducts, getShopCarousels} from '../../catalog/carousel-products';
 import {buildContext} from '../../catalog/context';
 import {sortProducts} from '../../catalog/sort-products';
 import {useAppContext} from '../../context/useAppContext';
@@ -24,7 +24,7 @@ export default function PlpPage() {
     const {data} = loadState;
     const context = buildContext(data);
 
-    const carousel = data.home.carousels.find((item) => item.id === carouselId);
+    const carousel = getShopCarousels(data).find((item) => item.id === carouselId);
 
     if (!carousel) {
         return (
