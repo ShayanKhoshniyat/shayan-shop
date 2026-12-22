@@ -275,6 +275,7 @@ export default function Header({
                             aria-expanded={categoriesOpen}
                             aria-controls='category-menu'
                         >
+                            <span className='mobile-nav-emoji' aria-hidden='true'>🗂️</span>
                             همه دسته‌بندی‌ها
                         </button>
 
@@ -307,6 +308,9 @@ export default function Header({
                                 href={item.href}
                                 onNavigate={closeNavigation}
                             >
+                                <span className='mobile-nav-emoji' aria-hidden='true'>
+                                    {carousels.find((carousel) => `#${carousel.id}` === item.href)?.emoji ?? '☎️'}
+                                </span>
                                 {item.label}
                             </HomeSectionLink>
                         </li>

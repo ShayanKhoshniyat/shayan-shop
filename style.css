@@ -1754,11 +1754,34 @@ main {
     color: var(--text-color);
 }
 
-/* Dark theme: main navigation items only */
+/* Navigation theme */
 
 .app[data-theme='dark'] .main-nav-items > li > a,
-.app[data-theme='dark'] .main-nav-items > li > button {
+.app[data-theme='dark'] .main-nav-items > li > button,
+.app[data-theme='dark'] .categories-dropdown a {
     color: #fff;
+}
+
+.app[data-theme='dark'] .categories-dropdown {
+    background-color: var(--surface-bg);
+}
+
+.mobile-nav-emoji {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .mobile-nav-emoji {
+        display: inline-block;
+        width: 24px;
+        text-align: center;
+        font-size: 18px;
+    }
+
+    .app[data-theme='dark'] .main-nav-items {
+        background-color: var(--surface-bg);
+        border-color: #475569;
+    }
 }
 
 /* ---------------- LOAD STATE PAGE ---------------- */
