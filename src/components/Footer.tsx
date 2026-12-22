@@ -8,7 +8,7 @@ type FooterProps = {
     data: AppData;
 };
 
-const faNumber = new Intl.NumberFormat('fa-IR');
+const shopPhone = '02112345678';
 
 export default function Footer({data}: FooterProps) {
     const {shop, categories} = data;
@@ -27,10 +27,8 @@ export default function Footer({data}: FooterProps) {
 
                     <p>
                         <span aria-hidden='true'>☎️</span>{' '}
-                        <a href={`tel:${shop.phone}`}>
-                            <bdi dir='ltr'>
-                                {faNumber.format(Number(shop.phone))}
-                            </bdi>
+                        <a href={`tel:${shopPhone}`}>
+                            <bdi dir='ltr'>{shopPhone}</bdi>
                         </a>
                     </p>
                 </div>
