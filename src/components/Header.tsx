@@ -4,17 +4,18 @@ import {Link} from '@tanstack/react-router';
 
 import {useCartStore} from '../hooks/useCartStore';
 import CartPanel from './CartPanel';
+import HomeSectionLink from './HomeSectionLink';
 import ProductGrid from './ProductGrid';
 import ThemeToggle from './ThemeToggle';
 
-import type {Category, Offer, Product, Shop} from '../types';
+import type {CarouselConfig, Category, Offer, Product, Shop} from '../types';
 
 type HeaderProps = {
     shop: Shop;
     categories: Category[];
     query: string;
     onQuery: (value: string) => void;
-    onPickCategory: (id: number | null) => void;
+    carousels: CarouselConfig[];
     products: Product[];
     searchResults: Product[];
     stockById: Record<number, number>;
@@ -29,7 +30,7 @@ export default function Header({
     categories,
     query,
     onQuery,
-    onPickCategory,
+    carousels,
     products,
     searchResults,
     stockById,
@@ -38,10 +39,18 @@ export default function Header({
 }: HeaderProps) {
     const [menuOpen, setMenuOpen] = useState(false);
     const [cartOpen, setCartOpen] = useState(false);
+    const [categoriesOpen, setCategoriesOpen] = useState(false);
 
     const cartRef = useRef<HTMLDivElement>(null);
     const cartButtonRef = useRef<HTMLButtonElement>(null);
     const menuButtonRef = useRef<HTMLButtonElement>(null);
+    const categoriesMenuRef = useRef<HTMLLIElement>(null);
+    const categoriesButtonRef = useRef<HTMLButtonElement>(null);
+
+    function closeNavigation() {
+        setMenuOpen(false);
+        setCategoriesOpen(false);
+    }
 
     function closeCartAndRestoreFocus() {
         setCartOpen(false);
@@ -49,7 +58,7 @@ export default function Header({
     }
 
     useEffect(() => {
-        if (!cartOpen && !menuOpen) return;
+        if (!cartOpen && !menuOpen && !categoriesOpen) return;
 
         function handleOutsideClick(event: PointerEvent) {
             if (
@@ -59,10 +68,27 @@ export default function Header({
             ) {
                 setCartOpen(false);
             }
+
+            if (
+                categoriesOpen &&
+                event.target instanceof Node &&
+                !categoriesMenuRef.current?.contains(event.target)
+            ) {
+                setCategoriesOpen(false);
+            }
         }
 
         function handleEscape(event: KeyboardEvent) {
             if (event.key !== 'Escape') return;
+
+            if (
+                categoriesOpen &&
+                !(cartOpen && cartRef.current?.contains(document.activeElement))
+            ) {
+                setCategoriesOpen(false);
+                categoriesButtonRef.current?.focus();
+                return;
+            }
 
             const menuButton = menuButtonRef.current;
             if (
@@ -71,7 +97,7 @@ export default function Header({
                 menuButton.getClientRects().length > 0 &&
                 !(cartOpen && cartRef.current?.contains(document.activeElement))
             ) {
-                setMenuOpen(false);
+                closeNavigation();
                 menuButton.focus();
             } else if (cartOpen) {
                 closeCartAndRestoreFocus();
@@ -85,7 +111,7 @@ export default function Header({
             document.removeEventListener('pointerdown', handleOutsideClick);
             document.removeEventListener('keydown', handleEscape);
         };
-    }, [cartOpen, menuOpen]);
+    }, [cartOpen, menuOpen, categoriesOpen]);
 
     const cart = useCartStore((state) => state.lines);
     const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -105,14 +131,21 @@ export default function Header({
                     className='menu-toggle'
                     aria-label='باز و بسته کردن منو'
                     aria-expanded={menuOpen}
-                    onClick={() => setMenuOpen((open) => !open)}
+                    onClick={() => {
+                        if (menuOpen) closeNavigation();
+                        else setMenuOpen(true);
+                    }}
                 >
                     ☰
                 </button>
 
-                <a
+                <Link
                     id='main-logo'
-                    href='#top'
+                    to='/'
+                    onClick={() => {
+                        closeNavigation();
+                        window.scrollTo({top: 0, behavior: 'smooth'});
+                    }}
                     aria-label='سوپرمارکت شایان، بازگشت به بالای صفحه'
                 >
                     <svg
@@ -141,7 +174,7 @@ export default function Header({
                         />
                     </svg>
                     <span>سوپرمارکت شایان</span>
-                </a>
+                </Link>
 
                 <div className='header-search'>
                     <div className='header-search-field'>
@@ -231,29 +264,34 @@ export default function Header({
                 aria-label='منوی اصلی'
             >
                 <ul className='main-nav-items' id='main-menu'>
-                    <li className='all-categories-menu'>
+                    <li className='all-categories-menu' ref={categoriesMenuRef}>
                         <button
                             type='button'
                             className='categories-links'
-                            onClick={() => setMenuOpen((open) => !open)}
-                            aria-expanded={menuOpen}
+                            ref={categoriesButtonRef}
+                            onClick={() => setCategoriesOpen((open) => !open)}
+                            aria-expanded={categoriesOpen}
+                            aria-controls='category-menu'
                         >
                             همه دسته‌بندی‌ها
                         </button>
 
-                        {menuOpen && (
-                            <ul className='categories-dropdown'>
+                        {categoriesOpen && (
+                            <ul id='category-menu' className='categories-dropdown'>
                                 {categories.map((category) => (
                                     <li key={category.id}>
-                                        <button
-                                            type='button'
-                                            onClick={() => {
-                                                onPickCategory(category.id);
-                                                setMenuOpen(false);
+                                        <Link
+                                            to='/plp/$carouselId'
+                                            params={{
+                                                carouselId: carousels.find(
+                                                    (carousel) => carousel.categoryId === category.id,
+                                                )?.id ?? category.slug,
                                             }}
+                                            search={{sort: 'default'}}
+                                            onClick={closeNavigation}
                                         >
                                             {category.emoji} {category.name}
-                                        </button>
+                                        </Link>
                                     </li>
                                 ))}
                             </ul>
@@ -262,9 +300,13 @@ export default function Header({
 
                     {shop.menu.map((item) => (
                         <li key={item.href}>
-                            <a className='categories-links' href={item.href}>
+                            <HomeSectionLink
+                                className='categories-links'
+                                href={item.href}
+                                onNavigate={closeNavigation}
+                            >
                                 {item.label}
-                            </a>
+                            </HomeSectionLink>
                         </li>
                     ))}
                 </ul>

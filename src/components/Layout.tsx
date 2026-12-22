@@ -1,5 +1,6 @@
 import {Outlet} from '@tanstack/react-router';
 
+import {getShopCarousels} from '../catalog/carousel-products';
 import {buildContext} from '../catalog/context';
 import {filterProducts} from '../catalog/filter-products';
 import {useAppContext} from '../context/useAppContext';
@@ -10,7 +11,7 @@ import LoadStateView from './LoadStateView';
 import ThemeToggle from './ThemeToggle';
 
 export default function Layout() {
-    const {loadState, retry, query, onQuery, onPickCategory} = useAppContext();
+    const {loadState, retry, query, onQuery} = useAppContext();
 
     const theme = useThemeStore((state) => state.theme);
 
@@ -41,7 +42,7 @@ export default function Layout() {
                 categories={data.categories}
                 query={query}
                 onQuery={onQuery}
-                onPickCategory={onPickCategory}
+                carousels={getShopCarousels(data)}
                 products={data.products}
                 searchResults={searchResults}
                 stockById={context.stockById}

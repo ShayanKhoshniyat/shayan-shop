@@ -237,13 +237,9 @@ header {
     border: 1px solid #1e2749;
     border-radius: 12px;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-6px);
-    transition:
-        opacity 0.2s,
-        transform 0.2s,
-        visibility 0.2s;
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
 }
 
 .categories-dropdown a,
@@ -262,13 +258,6 @@ header {
     font-size: inherit;
     text-align: right;
     cursor: pointer;
-}
-
-.all-categories-menu:hover .categories-dropdown,
-.all-categories-menu:focus-within .categories-dropdown {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
 }
 
 /* -------------------------------- MAIN -------------------------------- */
@@ -425,6 +414,13 @@ main {
 .carousel {
     position: relative;
     margin-bottom: 40px;
+    scroll-margin-top: 180px;
+}
+
+@media (max-width: 768px) {
+    .carousel {
+        scroll-margin-top: 240px;
+    }
 }
 
 .carousel-items {
@@ -718,12 +714,20 @@ main {
     font-size: 13px;
 }
 
-.footer-bottom a {
+.footer-bottom a,
+.footer-bottom button {
     color: whitesmoke;
     text-decoration: none;
     font-size: 14px;
     font-weight: bold;
     padding: 12px 0;
+}
+
+.footer-bottom button {
+    background: none;
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
 }
 
 .footer-bottom .icon {

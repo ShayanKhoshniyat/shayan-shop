@@ -1,3 +1,7 @@
+import {Link} from '@tanstack/react-router';
+
+import {getShopCarousels} from '../catalog/carousel-products';
+
 import type {AppData} from '../types';
 
 type FooterProps = {
@@ -8,6 +12,7 @@ const faNumber = new Intl.NumberFormat('fa-IR');
 
 export default function Footer({data}: FooterProps) {
     const {shop, categories} = data;
+    const carousels = getShopCarousels(data);
 
     return (
         <footer className='footer' id='contact'>
@@ -33,9 +38,18 @@ export default function Footer({data}: FooterProps) {
                 <nav className='footer-column' aria-label='دسته‌بندی‌ها'>
                     <h2>دسته‌ها</h2>
                     {categories.map((category) => (
-                        <a key={category.id} href={`#${category.slug}`}>
+                        <Link
+                            key={category.id}
+                            to='/plp/$carouselId'
+                            params={{
+                                carouselId: carousels.find(
+                                    (carousel) => carousel.categoryId === category.id,
+                                )?.id ?? category.slug,
+                            }}
+                            search={{sort: 'default'}}
+                        >
                             {category.name}
-                        </a>
+                        </Link>
                     ))}
                 </nav>
 
@@ -61,7 +75,15 @@ export default function Footer({data}: FooterProps) {
             <div className='footer-bottom'>
                 <p>{shop.copyright.replace(shop.name, 'سوپرمارکت شایان')}</p>
 
-                <a href='#top'>↑ بازگشت به بالا</a>
+                <button
+                    type='button'
+                    onClick={() => {
+                        document.getElementById('main-logo')?.focus({preventScroll: true});
+                        window.scrollTo({top: 0, behavior: 'smooth'});
+                    }}
+                >
+                    ↑ بازگشت به بالا
+                </button>
             </div>
         </footer>
     );
