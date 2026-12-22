@@ -1,3 +1,10 @@
+@font-face {
+    font-family: Vazir;
+    src: url('/fonts/Vazir-Variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
 * {
     box-sizing: border-box;
     min-width: 0;
@@ -20,7 +27,7 @@ html {
 }
 
 body {
-    font-family: 'Orbitron', sans-serif;
+    font-family: Vazir, Tahoma, sans-serif;
     margin: 0;
     padding: 0;
     background: var(--page-bg);
@@ -2384,4 +2391,14 @@ main {
     #main-logo { font-size: 15px; }
     .header-actions, .header-cart { gap: 4px; }
     .header-actions .checkout-header-link, .header-actions #cart, .header-actions .theme-toggle, .header-actions #menu-toggle { width: 36px; }
+}
+
+button, input, select, textarea { font-family: inherit; }
+
+.app[data-theme='dark'] #main-logo,
+.app[data-theme='dark'] .item .product-card-title,
+.app[data-theme='dark'] .item .item-weight,
+.app[data-theme='dark'] .item .item-price,
+.app[data-theme='dark'] .item .item-price del {
+    color: #fff;
 }
