@@ -124,21 +124,6 @@ export default function Header({
             </div>
 
             <div className='header-main'>
-                <button
-                    type='button'
-                    id='menu-toggle'
-                    ref={menuButtonRef}
-                    className='menu-toggle'
-                    aria-label='باز و بسته کردن منو'
-                    aria-expanded={menuOpen}
-                    onClick={() => {
-                        if (menuOpen) closeNavigation();
-                        else setMenuOpen(true);
-                    }}
-                >
-                    ☰
-                </button>
-
                 <Link
                     id='main-logo'
                     to='/'
@@ -226,37 +211,54 @@ export default function Header({
                     )}
                 </div>
 
-                <div className='header-cart' ref={cartRef}>
-                    <Link to='/checkout' className='checkout-header-link'>
-                        تسویه حساب
-                    </Link>
+                <div className='header-actions'>
+                    <div className='header-cart' ref={cartRef}>
+                        <Link to='/checkout' className='checkout-header-link' aria-label='تسویه حساب'>
+                            <span className='checkout-icon' aria-hidden='true'>💵</span>
+                            <span className='checkout-label'>تسویه حساب</span>
+                        </Link>
 
+                        <button
+                            type='button'
+                            id='cart'
+                            ref={cartButtonRef}
+                            aria-label={`سبد خرید، ${count} کالا`}
+                            aria-expanded={cartOpen}
+                            onClick={() => setCartOpen((open) => !open)}
+                        >
+                            <span aria-hidden='true'>🛒</span>
+                            <span className='cart-label'>سبد خرید</span>
+                            <span className='cart-count' id='cart-count'>
+                                {count}
+                            </span>
+                        </button>
+
+                        {cartOpen && (
+                            <div className='cart-dropdown'>
+                                <CartPanel
+                                    products={products}
+                                    onEmpty={closeCartAndRestoreFocus}
+                                />
+                            </div>
+                        )}
+                    </div>
+
+                    <ThemeToggle />
                     <button
                         type='button'
-                        id='cart'
-                        ref={cartButtonRef}
-                        aria-label={`سبد خرید، ${count} کالا`}
-                        aria-expanded={cartOpen}
-                        onClick={() => setCartOpen((open) => !open)}
+                        id='menu-toggle'
+                        ref={menuButtonRef}
+                        className='menu-toggle'
+                        aria-label='باز و بسته کردن منو'
+                        aria-expanded={menuOpen}
+                        onClick={() => {
+                            if (menuOpen) closeNavigation();
+                            else setMenuOpen(true);
+                        }}
                     >
-                        <span aria-hidden='true'>🛒</span>
-                        <span>سبد خرید</span>
-                        <span className='cart-count' id='cart-count'>
-                            {count}
-                        </span>
+                        ☰
                     </button>
-
-                    {cartOpen && (
-                        <div className='cart-dropdown'>
-                            <CartPanel
-                                products={products}
-                                onEmpty={closeCartAndRestoreFocus}
-                            />
-                        </div>
-                    )}
                 </div>
-
-                <ThemeToggle />
             </div>
 
             <nav
