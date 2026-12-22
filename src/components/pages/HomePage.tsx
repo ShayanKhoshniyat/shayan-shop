@@ -1,3 +1,7 @@
+import {useEffect, useRef} from 'react';
+
+import {useRouterState} from '@tanstack/react-router';
+
 import {buildContext} from '../../catalog/context';
 import {filterProducts} from '../../catalog/filter-products';
 import {useAppContext} from '../../context/useAppContext';
@@ -9,6 +13,18 @@ import SaleCountdown from '../SaleCountdown';
 
 export default function HomePage() {
     const {loadState, selectedCategoryId, onPickCategory} = useAppContext();
+    const hash = useRouterState({select: (state) => state.location.hash});
+    const initialSection = useRef(hash);
+
+    useEffect(() => {
+        const section = initialSection.current;
+        if (!section || loadState.status !== 'success') return;
+
+        const frame = requestAnimationFrame(() => {
+            document.getElementById(section)?.scrollIntoView({block: 'start'});
+        });
+        return () => cancelAnimationFrame(frame);
+    }, [loadState.status]);
 
     if (loadState.status !== 'success') {
         return null;

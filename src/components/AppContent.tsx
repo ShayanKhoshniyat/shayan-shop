@@ -1,3 +1,4 @@
+import {getShopCarousels} from '../catalog/carousel-products';
 import {filterProducts} from '../catalog/filter-products';
 import CategoryNav from './CategoryNav';
 import Footer from './Footer';
@@ -55,7 +56,7 @@ export default function AppContent({
                 categories={categories}
                 query={query}
                 onQuery={onQuery}
-                onPickCategory={onPickCategory}
+                carousels={getShopCarousels(loadState.data)}
                 products={products}
                 searchResults={searchResults}
                 stockById={stock.items}

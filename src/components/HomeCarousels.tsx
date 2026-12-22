@@ -2,7 +2,7 @@ import {useRef} from 'react';
 
 import {Link} from '@tanstack/react-router';
 
-import {getCarouselProducts} from '../catalog/carousel-products';
+import {getCarouselProducts, getShopCarousels} from '../catalog/carousel-products';
 import {buildContext} from '../catalog/context';
 import ProductCard from './ProductCard';
 
@@ -17,7 +17,7 @@ export default function HomeCarousels({data}: HomeCarouselsProps) {
 
     return (
         <>
-            {data.home.carousels.map((carousel) => (
+            {getShopCarousels(data).map((carousel) => (
                 <CarouselSection
                     key={carousel.id}
                     carouselId={carousel.id}
@@ -67,7 +67,7 @@ function CarouselSection({
     };
 
     return (
-        <section className='carousel'>
+        <section id={carouselId} className='carousel'>
             <div className='carousel-heading'>
                 <h2 className='titles'>{title}</h2>
 

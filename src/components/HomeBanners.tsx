@@ -1,3 +1,5 @@
+import HomeSectionLink from './HomeSectionLink';
+
 import type {Home} from '../types';
 
 type HomeBannersProps = {
@@ -14,12 +16,12 @@ export default function HomeBanners({home}: HomeBannersProps) {
                     </span>
                     <h1>{home.hero.title}</h1>
                     <p>{home.hero.text}</p>
-                    <a
+                    <HomeSectionLink
                         className='banner-button banner-button-right'
                         href={home.hero.cta.href}
                     >
                         {home.hero.cta.label}
-                    </a>
+                    </HomeSectionLink>
                 </article>
 
                 <article className='banner' id='banner-2'>
@@ -28,18 +30,18 @@ export default function HomeBanners({home}: HomeBannersProps) {
                     </span>
                     <h2>{home.side.title}</h2>
                     <p>{home.side.text}</p>
-                    <a
+                    <HomeSectionLink
                         className='banner-button banner-button-left'
                         href={home.side.cta.href}
                     >
                         {home.side.cta.label}
-                    </a>
+                    </HomeSectionLink>
                 </article>
             </section>
 
             <section className='s-banners-container'>
                 {home.promos.map((promo, index) => (
-                    <a
+                    <HomeSectionLink
                         key={promo.href}
                         className='s-banners'
                         id={index === 0 ? 's-banner-1' : 'fresh-bread'}
@@ -50,7 +52,7 @@ export default function HomeBanners({home}: HomeBannersProps) {
                             {promo.emoji}
                         </span>
                         {promo.text}
-                    </a>
+                    </HomeSectionLink>
                 ))}
             </section>
         </>
